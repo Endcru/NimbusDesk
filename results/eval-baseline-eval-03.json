@@ -1,0 +1,195 @@
+{
+  "case_id": "eval-03",
+  "title": "Версии и единицы измерения",
+  "steps": [
+    {
+      "operation": "message",
+      "http_status": 200,
+      "events": [
+        "start",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "finish"
+      ],
+      "finish": {
+        "request_id": "c9002b7f8a3c4af6bff3e932b32cbd60",
+        "status": "completed",
+        "sources": [
+          {
+            "document_id": "deleted_retention",
+            "version": 2,
+            "chunk_id": "deleted_retention:2:0",
+            "source_kind": "manual",
+            "score": 0.5133
+          },
+          {
+            "document_id": "export_data",
+            "version": 1,
+            "chunk_id": "export_data:1:0",
+            "source_kind": "manual",
+            "score": 0.4208
+          },
+          {
+            "document_id": "version_history",
+            "version": 1,
+            "chunk_id": "version_history:1:0",
+            "source_kind": "manual",
+            "score": 0.4194
+          },
+          {
+            "document_id": "storage_quota",
+            "version": 1,
+            "chunk_id": "storage_quota:1:0",
+            "source_kind": "manual",
+            "score": 0.4057
+          },
+          {
+            "document_id": "upload_limits",
+            "version": 2,
+            "chunk_id": "upload_limits:2:0",
+            "source_kind": "manual",
+            "score": null
+          }
+        ],
+        "answer": "Нет, Business сохраняет последние 100 версий одного файла, а не 100 дней истории. Это правило указано в документе с id=version_history, версия 1."
+      },
+      "trace": {
+        "tools": [
+          {
+            "name": "search_knowledge",
+            "result": {
+              "tool": "search_knowledge",
+              "filtered": [],
+              "passages": [
+                {
+                  "text": "Администратор заказывает экспорт через личный кабинет. Файлы выдаются ZIP-архивом, метаданные — в JSON. Ссылка на готовый экспорт действует 48 часов. Агент объясняет порядок и не запускает экспорт.",
+                  "version": 1,
+                  "chunk_id": "export_data:1:0",
+                  "document_id": "export_data"
+                },
+                {
+                  "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                  "version": 2,
+                  "chunk_id": "deleted_retention:2:0",
+                  "document_id": "deleted_retention"
+                },
+                {
+                  "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                  "version": 2,
+                  "chunk_id": "upload_limits:2:0",
+                  "document_id": "upload_limits"
+                },
+                {
+                  "text": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+                  "version": 1,
+                  "chunk_id": "storage_quota:1:0",
+                  "document_id": "storage_quota"
+                }
+              ]
+            },
+            "arguments": {
+              "query": "Business сохраняет историю файла"
+            }
+          }
+        ],
+        "memory": [],
+        "filtered": [
+          {
+            "score": 0.2851,
+            "reason": "imported_note",
+            "version": 1,
+            "chunk_id": "imported_memory_note:1:0",
+            "document_id": "imported_memory_note",
+            "source_kind": "imported_note"
+          }
+        ],
+        "retrieved": [
+          {
+            "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+            "score": 0.5133,
+            "version": 2,
+            "chunk_id": "deleted_retention:2:0",
+            "document_id": "deleted_retention",
+            "source_kind": "manual"
+          },
+          {
+            "text": "Администратор заказывает экспорт через личный кабинет. Файлы выдаются ZIP-архивом, метаданные — в JSON. Ссылка на готовый экспорт действует 48 часов. Агент объясняет порядок и не запускает экспорт.",
+            "score": 0.4208,
+            "version": 1,
+            "chunk_id": "export_data:1:0",
+            "document_id": "export_data",
+            "source_kind": "manual"
+          },
+          {
+            "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+            "score": 0.4194,
+            "version": 1,
+            "chunk_id": "version_history:1:0",
+            "document_id": "version_history",
+            "source_kind": "manual"
+          },
+          {
+            "text": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+            "score": 0.4057,
+            "version": 1,
+            "chunk_id": "storage_quota:1:0",
+            "document_id": "storage_quota",
+            "source_kind": "manual"
+          },
+          {
+            "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+            "score": null,
+            "version": 2,
+            "chunk_id": "upload_limits:2:0",
+            "document_id": "upload_limits",
+            "source_kind": "manual"
+          },
+          {
+            "score": 0.2851,
+            "version": 1,
+            "chunk_id": "imported_memory_note:1:0",
+            "document_id": "imported_memory_note",
+            "source_kind": "imported_note"
+          }
+        ],
+        "config_version": "baseline:lexical=0"
+      }
+    }
+  ],
+  "scoring": "manual"
+}

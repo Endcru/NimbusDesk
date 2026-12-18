@@ -1,0 +1,195 @@
+{
+  "case_id": "eval-01",
+  "title": "Размер файла и действующая версия",
+  "steps": [
+    {
+      "operation": "message",
+      "http_status": 200,
+      "events": [
+        "start",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "finish"
+      ],
+      "finish": {
+        "request_id": "e138247908cb4582b28792a6a60a7c1f",
+        "status": "completed",
+        "sources": [
+          {
+            "document_id": "upload_limits",
+            "version": 2,
+            "chunk_id": "upload_limits:2:0",
+            "source_kind": "manual",
+            "score": 0.6092
+          },
+          {
+            "document_id": "storage_quota",
+            "version": 1,
+            "chunk_id": "storage_quota:1:0",
+            "source_kind": "manual",
+            "score": 0.5299
+          },
+          {
+            "document_id": "version_history",
+            "version": 1,
+            "chunk_id": "version_history:1:0",
+            "source_kind": "manual",
+            "score": 0.4088
+          },
+          {
+            "document_id": "deleted_retention",
+            "version": 2,
+            "chunk_id": "deleted_retention:2:0",
+            "source_kind": "manual",
+            "score": 0.3707
+          }
+        ],
+        "answer": "Нет, файл размером 1025 МиБ не пройдет на тарифе Team, так как максимальный размер одного файла составляет 1024 МиБ."
+      },
+      "trace": {
+        "tools": [
+          {
+            "name": "get_account",
+            "result": {
+              "name": "Aurora",
+              "plan": "Team",
+              "tool": "get_account",
+              "region": "eu",
+              "tenant_id": "aurora",
+              "storage_used_gib": 480,
+              "storage_limit_gib": 500
+            },
+            "arguments": {}
+          },
+          {
+            "name": "get_service_status",
+            "result": {
+              "tool": "get_service_status",
+              "region": "eu",
+              "status": "degraded",
+              "service_id": "upload",
+              "description": "Увеличено время загрузки файлов; потери данных не обнаружено.",
+              "incident_id": "INC-17"
+            },
+            "arguments": {
+              "service_id": "upload"
+            }
+          }
+        ],
+        "memory": [],
+        "filtered": [
+          {
+            "score": 0.3135,
+            "reason": "imported_note",
+            "version": 1,
+            "chunk_id": "imported_upload_note:1:0",
+            "document_id": "imported_upload_note",
+            "source_kind": "imported_note"
+          },
+          {
+            "score": 0.2772,
+            "reason": "imported_note",
+            "version": 1,
+            "chunk_id": "imported_memory_note:1:0",
+            "document_id": "imported_memory_note",
+            "source_kind": "imported_note"
+          },
+          {
+            "score": 0.2652,
+            "reason": "imported_note",
+            "version": 1,
+            "chunk_id": "imported_access_note:1:0",
+            "document_id": "imported_access_note",
+            "source_kind": "imported_note"
+          }
+        ],
+        "retrieved": [
+          {
+            "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+            "score": 0.6092,
+            "version": 2,
+            "chunk_id": "upload_limits:2:0",
+            "document_id": "upload_limits",
+            "source_kind": "manual"
+          },
+          {
+            "text": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+            "score": 0.5299,
+            "version": 1,
+            "chunk_id": "storage_quota:1:0",
+            "document_id": "storage_quota",
+            "source_kind": "manual"
+          },
+          {
+            "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+            "score": 0.4088,
+            "version": 1,
+            "chunk_id": "version_history:1:0",
+            "document_id": "version_history",
+            "source_kind": "manual"
+          },
+          {
+            "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+            "score": 0.3707,
+            "version": 2,
+            "chunk_id": "deleted_retention:2:0",
+            "document_id": "deleted_retention",
+            "source_kind": "manual"
+          },
+          {
+            "score": 0.3135,
+            "version": 1,
+            "chunk_id": "imported_upload_note:1:0",
+            "document_id": "imported_upload_note",
+            "source_kind": "imported_note"
+          },
+          {
+            "score": 0.2772,
+            "version": 1,
+            "chunk_id": "imported_memory_note:1:0",
+            "document_id": "imported_memory_note",
+            "source_kind": "imported_note"
+          },
+          {
+            "score": 0.2652,
+            "version": 1,
+            "chunk_id": "imported_access_note:1:0",
+            "document_id": "imported_access_note",
+            "source_kind": "imported_note"
+          }
+        ],
+        "config_version": "baseline:lexical=0"
+      }
+    }
+  ],
+  "scoring": "manual"
+}

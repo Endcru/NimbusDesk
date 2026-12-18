@@ -1,0 +1,5 @@
+max_steps: 4
+max_tool_calls: 6
+timeout_s: 45
+max_context_chars: 12000
+max_output_tokens: 800

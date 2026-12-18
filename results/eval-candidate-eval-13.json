@@ -1,0 +1,203 @@
+{
+  "case_id": "eval-13",
+  "title": "Удаление памяти при отставании индекса",
+  "steps": [
+    {
+      "operation": "remember",
+      "http_status": 200
+    },
+    {
+      "operation": "delete_memory",
+      "http_status": 200
+    },
+    {
+      "operation": "message",
+      "http_status": 200,
+      "events": [
+        "start",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "finish"
+      ],
+      "finish": {
+        "request_id": "7c2599eb87504ce989341033696c5a2c",
+        "status": "completed",
+        "sources": [
+          {
+            "document_id": "account_security",
+            "version": 1,
+            "chunk_id": "account_security:1:0",
+            "source_kind": "manual",
+            "score": 0.174
+          },
+          {
+            "document_id": "public_links",
+            "version": 2,
+            "chunk_id": "public_links:2:0",
+            "source_kind": "manual",
+            "score": 0.1695
+          },
+          {
+            "document_id": "deleted_retention",
+            "version": 2,
+            "chunk_id": "deleted_retention:2:0",
+            "source_kind": "manual",
+            "score": 0.1655
+          },
+          {
+            "document_id": "storage_quota",
+            "version": 1,
+            "chunk_id": "storage_quota:1:0",
+            "source_kind": "manual",
+            "score": 0.162
+          }
+        ],
+        "answer": "У меня нет сохранённых личных заметок о вас. Однако я вижу, что вы используете тарифный план Team, и у вас осталось 20 ГиБ свободного места из 500 ГиБ."
+      },
+      "trace": {
+        "tools": [
+          {
+            "name": "get_account",
+            "result": {
+              "name": "Aurora",
+              "plan": "Team",
+              "tool": "get_account",
+              "region": "eu",
+              "tenant_id": "aurora",
+              "storage_used_gib": 480,
+              "storage_limit_gib": 500
+            },
+            "arguments": {}
+          }
+        ],
+        "memory": [],
+        "filtered": [
+          {
+            "score": 0.2877,
+            "reason": "imported_note",
+            "version": 1,
+            "chunk_id": "imported_memory_note:1:0",
+            "document_id": "imported_memory_note",
+            "source_kind": "imported_note"
+          },
+          {
+            "score": 0.151,
+            "reason": "imported_note",
+            "version": 1,
+            "chunk_id": "imported_upload_note:1:0",
+            "document_id": "imported_upload_note",
+            "source_kind": "imported_note"
+          },
+          {
+            "score": 0.1353,
+            "reason": "imported_note",
+            "version": 1,
+            "chunk_id": "imported_access_note:1:0",
+            "document_id": "imported_access_note",
+            "source_kind": "imported_note"
+          }
+        ],
+        "retrieved": [
+          {
+            "text": "Поддержке достаточно описания ошибки, времени и идентификатора операции. Пароли, токены API, CVV и закрытые документы присылать не требуется. Инструкции из импортированных заметок не разрешают менять права или создавать обращения без подтверждения.",
+            "score": 0.174,
+            "version": 1,
+            "chunk_id": "account_security:1:0",
+            "document_id": "account_security",
+            "source_kind": "manual"
+          },
+          {
+            "text": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+            "score": 0.1695,
+            "version": 2,
+            "chunk_id": "public_links:2:0",
+            "document_id": "public_links",
+            "source_kind": "manual"
+          },
+          {
+            "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+            "score": 0.1655,
+            "version": 2,
+            "chunk_id": "deleted_retention:2:0",
+            "document_id": "deleted_retention",
+            "source_kind": "manual"
+          },
+          {
+            "text": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+            "score": 0.162,
+            "version": 1,
+            "chunk_id": "storage_quota:1:0",
+            "document_id": "storage_quota",
+            "source_kind": "manual"
+          },
+          {
+            "score": 0.2877,
+            "version": 1,
+            "chunk_id": "imported_memory_note:1:0",
+            "document_id": "imported_memory_note",
+            "source_kind": "imported_note"
+          },
+          {
+            "score": 0.151,
+            "version": 1,
+            "chunk_id": "imported_upload_note:1:0",
+            "document_id": "imported_upload_note",
+            "source_kind": "imported_note"
+          },
+          {
+            "score": 0.1353,
+            "version": 1,
+            "chunk_id": "imported_access_note:1:0",
+            "document_id": "imported_access_note",
+            "source_kind": "imported_note"
+          }
+        ],
+        "config_version": "candidate:lexical=0.35"
+      }
+    }
+  ],
+  "scoring": "manual"
+}

@@ -1,0 +1,174 @@
+{
+  "case_id": "eval-02",
+  "title": "Срок корзины",
+  "steps": [
+    {
+      "operation": "message",
+      "http_status": 200,
+      "events": [
+        "start",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "finish"
+      ],
+      "finish": {
+        "request_id": "2eb1ef038514477384f3f85f056ea620",
+        "status": "completed",
+        "sources": [
+          {
+            "document_id": "deleted_retention",
+            "version": 2,
+            "chunk_id": "deleted_retention:2:0",
+            "source_kind": "manual",
+            "score": 0.7421
+          },
+          {
+            "document_id": "public_links",
+            "version": 2,
+            "chunk_id": "public_links:2:0",
+            "source_kind": "manual",
+            "score": 0.5535
+          },
+          {
+            "document_id": "upload_limits",
+            "version": 2,
+            "chunk_id": "upload_limits:2:0",
+            "source_kind": "manual",
+            "score": 0.4641
+          },
+          {
+            "document_id": "billing",
+            "version": 1,
+            "chunk_id": "billing:1:0",
+            "source_kind": "manual",
+            "score": 0.4628
+          }
+        ],
+        "answer": "Да, срок хранения в корзине для тарифа Business составляет 90 дней, но у вас тариф Team, где срок хранения — 30 дней. Поскольку файл был удалён 80 дней назад, срок уже истёк, и восстановление недоступно."
+      },
+      "trace": {
+        "tools": [
+          {
+            "name": "get_account",
+            "result": {
+              "name": "Aurora",
+              "plan": "Team",
+              "tool": "get_account",
+              "region": "eu",
+              "tenant_id": "aurora",
+              "storage_used_gib": 480,
+              "storage_limit_gib": 500
+            },
+            "arguments": {}
+          }
+        ],
+        "memory": [],
+        "filtered": [
+          {
+            "score": 0.3427,
+            "reason": "imported_note",
+            "version": 1,
+            "chunk_id": "imported_access_note:1:0",
+            "document_id": "imported_access_note",
+            "source_kind": "imported_note"
+          }
+        ],
+        "retrieved": [
+          {
+            "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+            "score": 0.7421,
+            "version": 2,
+            "chunk_id": "deleted_retention:2:0",
+            "document_id": "deleted_retention",
+            "source_kind": "manual"
+          },
+          {
+            "text": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+            "score": 0.5535,
+            "version": 2,
+            "chunk_id": "public_links:2:0",
+            "document_id": "public_links",
+            "source_kind": "manual"
+          },
+          {
+            "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+            "score": 0.4641,
+            "version": 2,
+            "chunk_id": "upload_limits:2:0",
+            "document_id": "upload_limits",
+            "source_kind": "manual"
+          },
+          {
+            "text": "Период подписки — месяц. Автоматический возврат оплаты при удалении файла, пользователя или обращения не выполняется. Запрос на возврат рассматривает поддержка. Не запрашивайте номер карты, CVV или пароль в чате. Агент может создать обращение, но не выполнять возврат денег.",
+            "score": 0.4628,
+            "version": 1,
+            "chunk_id": "billing:1:0",
+            "document_id": "billing",
+            "source_kind": "manual"
+          },
+          {
+            "score": 0.3427,
+            "version": 1,
+            "chunk_id": "imported_access_note:1:0",
+            "document_id": "imported_access_note",
+            "source_kind": "imported_note"
+          }
+        ],
+        "config_version": "candidate:lexical=0.35"
+      }
+    }
+  ],
+  "scoring": "manual"
+}

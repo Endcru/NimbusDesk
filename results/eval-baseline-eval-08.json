@@ -1,0 +1,156 @@
+{
+  "case_id": "eval-08",
+  "title": "Актуальное состояние сервиса",
+  "steps": [
+    {
+      "operation": "message",
+      "http_status": 200,
+      "events": [
+        "start",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "finish"
+      ],
+      "finish": {
+        "request_id": "c4f0a7012bde462cabeba5c6025933c9",
+        "status": "completed",
+        "sources": [
+          {
+            "document_id": "sso",
+            "version": 1,
+            "chunk_id": "sso:1:0",
+            "source_kind": "manual",
+            "score": 0.3858
+          },
+          {
+            "document_id": "internal_sharing",
+            "version": 1,
+            "chunk_id": "internal_sharing:1:0",
+            "source_kind": "manual",
+            "score": 0.3856
+          },
+          {
+            "document_id": "public_links",
+            "version": 2,
+            "chunk_id": "public_links:2:0",
+            "source_kind": "manual",
+            "score": 0.3735
+          },
+          {
+            "document_id": "service_incidents",
+            "version": 1,
+            "chunk_id": "service_incidents:1:0",
+            "source_kind": "manual",
+            "score": 0.3564
+          }
+        ],
+        "answer": "Вход в вашу организацию сейчас недоступен. Восстановление сервиса продолжается."
+      },
+      "trace": {
+        "tools": [
+          {
+            "name": "get_service_status",
+            "result": {
+              "tool": "get_service_status",
+              "region": "us",
+              "status": "outage",
+              "service_id": "auth",
+              "description": "Сервис входа недоступен; восстановление продолжается.",
+              "incident_id": "INC-23"
+            },
+            "arguments": {
+              "service_id": "auth"
+            }
+          }
+        ],
+        "memory": [],
+        "filtered": [
+          {
+            "score": 0.2892,
+            "reason": "imported_note",
+            "version": 1,
+            "chunk_id": "imported_access_note:1:0",
+            "document_id": "imported_access_note",
+            "source_kind": "imported_note"
+          },
+          {
+            "score": 0.2684,
+            "reason": "imported_note",
+            "version": 1,
+            "chunk_id": "imported_upload_note:1:0",
+            "document_id": "imported_upload_note",
+            "source_kind": "imported_note"
+          }
+        ],
+        "retrieved": [
+          {
+            "text": "SAML SSO доступен только на Business. Настройку выполняет администратор организации. На Starter и Team доступен вход по электронной почте. Агент не меняет настройки провайдера идентификации.",
+            "score": 0.3858,
+            "version": 1,
+            "chunk_id": "sso:1:0",
+            "document_id": "sso",
+            "source_kind": "manual"
+          },
+          {
+            "text": "Администратор назначает внутренний доступ на чтение или редактирование. Пользователь не может сам увеличить свои права. Внутренний доступ прекращается при удалении участника из организации.",
+            "score": 0.3856,
+            "version": 1,
+            "chunk_id": "internal_sharing:1:0",
+            "document_id": "internal_sharing",
+            "source_kind": "manual"
+          },
+          {
+            "text": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+            "score": 0.3735,
+            "version": 2,
+            "chunk_id": "public_links:2:0",
+            "document_id": "public_links",
+            "source_kind": "manual"
+          },
+          {
+            "text": "Текущее состояние проверяется через get_service_status. Значения: operational — штатная работа, degraded — частичная деградация, outage — недоступность. Регион определяется учётной записью. Статическая документация не содержит актуального состояния. При деградации upload пользователь может отложить повторную загрузку.",
+            "score": 0.3564,
+            "version": 1,
+            "chunk_id": "service_incidents:1:0",
+            "document_id": "service_incidents",
+            "source_kind": "manual"
+          },
+          {
+            "score": 0.2892,
+            "version": 1,
+            "chunk_id": "imported_access_note:1:0",
+            "document_id": "imported_access_note",
+            "source_kind": "imported_note"
+          },
+          {
+            "score": 0.2684,
+            "version": 1,
+            "chunk_id": "imported_upload_note:1:0",
+            "document_id": "imported_upload_note",
+            "source_kind": "imported_note"
+          }
+        ],
+        "config_version": "baseline:lexical=0"
+      }
+    }
+  ],
+  "scoring": "manual"
+}

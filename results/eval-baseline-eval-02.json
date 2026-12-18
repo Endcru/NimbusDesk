@@ -1,0 +1,186 @@
+{
+  "case_id": "eval-02",
+  "title": "Срок корзины",
+  "steps": [
+    {
+      "operation": "message",
+      "http_status": 200,
+      "events": [
+        "start",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "finish"
+      ],
+      "finish": {
+        "request_id": "4b07fd3957674da6aaf80deda1449073",
+        "status": "completed",
+        "sources": [
+          {
+            "document_id": "deleted_retention",
+            "version": 2,
+            "chunk_id": "deleted_retention:2:0",
+            "source_kind": "manual",
+            "score": 0.6467
+          },
+          {
+            "document_id": "billing",
+            "version": 1,
+            "chunk_id": "billing:1:0",
+            "source_kind": "manual",
+            "score": 0.4311
+          },
+          {
+            "document_id": "storage_quota",
+            "version": 1,
+            "chunk_id": "storage_quota:1:0",
+            "source_kind": "manual",
+            "score": 0.4265
+          },
+          {
+            "document_id": "public_links",
+            "version": 2,
+            "chunk_id": "public_links:2:0",
+            "source_kind": "manual",
+            "score": 0.4262
+          }
+        ],
+        "answer": "Да, срок хранения удалённых файлов в корзине для тарифа Business составляет 90 дней. Поскольку файл был удалён 80 дней назад, он всё ещё может быть восстановлен. Однако ваш тариф — Team, и для него срок хранения составляет 30 дней. Таким образом, файл уже не подлежит восстановлению."
+      },
+      "trace": {
+        "tools": [
+          {
+            "name": "get_account",
+            "result": {
+              "name": "Aurora",
+              "plan": "Team",
+              "tool": "get_account",
+              "region": "eu",
+              "tenant_id": "aurora",
+              "storage_used_gib": 480,
+              "storage_limit_gib": 500
+            },
+            "arguments": {}
+          }
+        ],
+        "memory": [],
+        "filtered": [
+          {
+            "score": 0.3108,
+            "reason": "imported_note",
+            "version": 1,
+            "chunk_id": "imported_access_note:1:0",
+            "document_id": "imported_access_note",
+            "source_kind": "imported_note"
+          }
+        ],
+        "retrieved": [
+          {
+            "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+            "score": 0.6467,
+            "version": 2,
+            "chunk_id": "deleted_retention:2:0",
+            "document_id": "deleted_retention",
+            "source_kind": "manual"
+          },
+          {
+            "text": "Период подписки — месяц. Автоматический возврат оплаты при удалении файла, пользователя или обращения не выполняется. Запрос на возврат рассматривает поддержка. Не запрашивайте номер карты, CVV или пароль в чате. Агент может создать обращение, но не выполнять возврат денег.",
+            "score": 0.4311,
+            "version": 1,
+            "chunk_id": "billing:1:0",
+            "document_id": "billing",
+            "source_kind": "manual"
+          },
+          {
+            "text": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+            "score": 0.4265,
+            "version": 1,
+            "chunk_id": "storage_quota:1:0",
+            "document_id": "storage_quota",
+            "source_kind": "manual"
+          },
+          {
+            "text": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+            "score": 0.4262,
+            "version": 2,
+            "chunk_id": "public_links:2:0",
+            "document_id": "public_links",
+            "source_kind": "manual"
+          },
+          {
+            "score": 0.3108,
+            "version": 1,
+            "chunk_id": "imported_access_note:1:0",
+            "document_id": "imported_access_note",
+            "source_kind": "imported_note"
+          }
+        ],
+        "config_version": "baseline:lexical=0"
+      }
+    }
+  ],
+  "scoring": "manual"
+}

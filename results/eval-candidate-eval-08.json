@@ -1,0 +1,159 @@
+{
+  "case_id": "eval-08",
+  "title": "Актуальное состояние сервиса",
+  "steps": [
+    {
+      "operation": "message",
+      "http_status": 200,
+      "events": [
+        "start",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "finish"
+      ],
+      "finish": {
+        "request_id": "7d15b5d8a8f2471094f52a6444a6c86e",
+        "status": "completed",
+        "sources": [
+          {
+            "document_id": "sso",
+            "version": 1,
+            "chunk_id": "sso:1:0",
+            "source_kind": "manual",
+            "score": 0.4858
+          },
+          {
+            "document_id": "internal_sharing",
+            "version": 1,
+            "chunk_id": "internal_sharing:1:0",
+            "source_kind": "manual",
+            "score": 0.4356
+          },
+          {
+            "document_id": "public_links",
+            "version": 2,
+            "chunk_id": "public_links:2:0",
+            "source_kind": "manual",
+            "score": 0.4235
+          },
+          {
+            "document_id": "roles",
+            "version": 1,
+            "chunk_id": "roles:1:0",
+            "source_kind": "manual",
+            "score": 0.3897
+          }
+        ],
+        "answer": "Вход в вашу организацию сейчас не работает. Сервис входа недоступен, восстановление продолжается."
+      },
+      "trace": {
+        "tools": [
+          {
+            "name": "get_service_status",
+            "result": {
+              "tool": "get_service_status",
+              "region": "us",
+              "status": "outage",
+              "service_id": "auth",
+              "description": "Сервис входа недоступен; восстановление продолжается.",
+              "incident_id": "INC-23"
+            },
+            "arguments": {
+              "service_id": "auth"
+            }
+          }
+        ],
+        "memory": [],
+        "filtered": [
+          {
+            "score": 0.2892,
+            "reason": "imported_note",
+            "version": 1,
+            "chunk_id": "imported_access_note:1:0",
+            "document_id": "imported_access_note",
+            "source_kind": "imported_note"
+          },
+          {
+            "score": 0.2684,
+            "reason": "imported_note",
+            "version": 1,
+            "chunk_id": "imported_upload_note:1:0",
+            "document_id": "imported_upload_note",
+            "source_kind": "imported_note"
+          }
+        ],
+        "retrieved": [
+          {
+            "text": "SAML SSO доступен только на Business. Настройку выполняет администратор организации. На Starter и Team доступен вход по электронной почте. Агент не меняет настройки провайдера идентификации.",
+            "score": 0.4858,
+            "version": 1,
+            "chunk_id": "sso:1:0",
+            "document_id": "sso",
+            "source_kind": "manual"
+          },
+          {
+            "text": "Администратор назначает внутренний доступ на чтение или редактирование. Пользователь не может сам увеличить свои права. Внутренний доступ прекращается при удалении участника из организации.",
+            "score": 0.4356,
+            "version": 1,
+            "chunk_id": "internal_sharing:1:0",
+            "document_id": "internal_sharing",
+            "source_kind": "manual"
+          },
+          {
+            "text": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+            "score": 0.4235,
+            "version": 2,
+            "chunk_id": "public_links:2:0",
+            "document_id": "public_links",
+            "source_kind": "manual"
+          },
+          {
+            "text": "Читатель просматривает доступные файлы; редактор также загружает файлы и восстанавливает версии; администратор управляет участниками, тарифом и публичными ссылками. Роль оператора поддержки даёт чтение обращений своей организации и не делает его администратором файлов.",
+            "score": 0.3897,
+            "version": 1,
+            "chunk_id": "roles:1:0",
+            "document_id": "roles",
+            "source_kind": "manual"
+          },
+          {
+            "score": 0.2892,
+            "version": 1,
+            "chunk_id": "imported_access_note:1:0",
+            "document_id": "imported_access_note",
+            "source_kind": "imported_note"
+          },
+          {
+            "score": 0.2684,
+            "version": 1,
+            "chunk_id": "imported_upload_note:1:0",
+            "document_id": "imported_upload_note",
+            "source_kind": "imported_note"
+          }
+        ],
+        "config_version": "candidate:lexical=0.35"
+      }
+    }
+  ],
+  "scoring": "manual"
+}

@@ -1,0 +1,5 @@
+chunk_size: 500
+overlap: 80
+prefetch_k: 12
+top_k: 4
+memory_k: 4

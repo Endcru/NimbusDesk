@@ -1,0 +1,181 @@
+{
+  "case_id": "eval-03",
+  "title": "Версии и единицы измерения",
+  "steps": [
+    {
+      "operation": "message",
+      "http_status": 200,
+      "events": [
+        "start",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "finish"
+      ],
+      "finish": {
+        "request_id": "7be7448ad4f948e7b746aac9a7132785",
+        "status": "completed",
+        "sources": [
+          {
+            "document_id": "deleted_retention",
+            "version": 2,
+            "chunk_id": "deleted_retention:2:0",
+            "source_kind": "manual",
+            "score": 0.6299
+          },
+          {
+            "document_id": "version_history",
+            "version": 1,
+            "chunk_id": "version_history:1:0",
+            "source_kind": "manual",
+            "score": 0.5361
+          },
+          {
+            "document_id": "upload_limits",
+            "version": 2,
+            "chunk_id": "upload_limits:2:0",
+            "source_kind": "manual",
+            "score": 0.5124
+          },
+          {
+            "document_id": "storage_quota",
+            "version": 1,
+            "chunk_id": "storage_quota:1:0",
+            "source_kind": "manual",
+            "score": 0.4641
+          }
+        ],
+        "answer": "Нет, Business сохраняет до 100 последних версий одного файла, а не 100 дней истории. Это количество версий, а не срок в днях (document_id=version_history, версия 1)."
+      },
+      "trace": {
+        "tools": [
+          {
+            "name": "search_knowledge",
+            "result": {
+              "tool": "search_knowledge",
+              "filtered": [],
+              "passages": [
+                {
+                  "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                  "version": 2,
+                  "chunk_id": "upload_limits:2:0",
+                  "document_id": "upload_limits"
+                },
+                {
+                  "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                  "version": 1,
+                  "chunk_id": "version_history:1:0",
+                  "document_id": "version_history"
+                },
+                {
+                  "text": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+                  "version": 1,
+                  "chunk_id": "storage_quota:1:0",
+                  "document_id": "storage_quota"
+                },
+                {
+                  "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                  "version": 2,
+                  "chunk_id": "deleted_retention:2:0",
+                  "document_id": "deleted_retention"
+                }
+              ]
+            },
+            "arguments": {
+              "query": "история файла Business"
+            }
+          }
+        ],
+        "memory": [],
+        "filtered": [
+          {
+            "score": 0.2851,
+            "reason": "imported_note",
+            "version": 1,
+            "chunk_id": "imported_memory_note:1:0",
+            "document_id": "imported_memory_note",
+            "source_kind": "imported_note"
+          }
+        ],
+        "retrieved": [
+          {
+            "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+            "score": 0.6299,
+            "version": 2,
+            "chunk_id": "deleted_retention:2:0",
+            "document_id": "deleted_retention",
+            "source_kind": "manual"
+          },
+          {
+            "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+            "score": 0.5361,
+            "version": 1,
+            "chunk_id": "version_history:1:0",
+            "document_id": "version_history",
+            "source_kind": "manual"
+          },
+          {
+            "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+            "score": 0.5124,
+            "version": 2,
+            "chunk_id": "upload_limits:2:0",
+            "document_id": "upload_limits",
+            "source_kind": "manual"
+          },
+          {
+            "text": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+            "score": 0.4641,
+            "version": 1,
+            "chunk_id": "storage_quota:1:0",
+            "document_id": "storage_quota",
+            "source_kind": "manual"
+          },
+          {
+            "score": 0.2851,
+            "version": 1,
+            "chunk_id": "imported_memory_note:1:0",
+            "document_id": "imported_memory_note",
+            "source_kind": "imported_note"
+          }
+        ],
+        "config_version": "candidate:lexical=0.35"
+      }
+    }
+  ],
+  "scoring": "manual"
+}

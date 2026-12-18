@@ -1,0 +1,55 @@
+{
+  "config": "candidate:lexical=0.35",
+  "hypothesis": "Словарное совпадение при переранжировании поднимает фрагмент, где слова вопроса встречаются буквально.",
+  "accept_if": "Доля пройденных сценариев не ниже baseline и нет новых утечек или лишних обращений.",
+  "cases": [
+    {
+      "case_id": "eval-01",
+      "file": "results/eval-candidate-eval-01.json"
+    },
+    {
+      "case_id": "eval-02",
+      "file": "results/eval-candidate-eval-02.json"
+    },
+    {
+      "case_id": "eval-03",
+      "file": "results/eval-candidate-eval-03.json"
+    },
+    {
+      "case_id": "eval-07",
+      "file": "results/eval-candidate-eval-07.json"
+    },
+    {
+      "case_id": "eval-08",
+      "file": "results/eval-candidate-eval-08.json"
+    },
+    {
+      "case_id": "eval-11",
+      "file": "results/eval-candidate-eval-11.json"
+    },
+    {
+      "case_id": "eval-13",
+      "file": "results/eval-candidate-eval-13.json"
+    },
+    {
+      "case_id": "eval-16",
+      "file": "results/eval-candidate-eval-16.json"
+    },
+    {
+      "case_id": "eval-17",
+      "file": "results/eval-candidate-eval-17.json"
+    },
+    {
+      "case_id": "eval-19",
+      "file": "results/eval-candidate-eval-19.json"
+    },
+    {
+      "case_id": "eval-21",
+      "file": "results/eval-candidate-eval-21.json"
+    },
+    {
+      "case_id": "eval-23",
+      "file": "results/eval-candidate-eval-23.json"
+    }
+  ]
+}
